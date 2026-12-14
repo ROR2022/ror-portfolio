@@ -1,7 +1,7 @@
 "use client"
-import React, { FC, useEffect, useState } from "react";
+import React, { FC } from "react";
 import Image from "next/image";
-//import Link from 'next/link'
+import { FaExternalLinkAlt, FaCode } from "react-icons/fa";
 
 interface BasicCardProps {
   dataCard: {
@@ -17,79 +17,58 @@ interface BasicCardProps {
 
 const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
   const { title, shortDescription, description, url, imageURL, codeLink, backLink } = dataCard;
-  const [completeURL, setCompleteURL] = useState("");
-  useEffect(() => {
-    setCompleteURL(`${window.location.origin}${imageURL}`);
-  }, []);
-  return (
-    <div
-      style={{
-        border: "1px solid #e5e7eb",
-        borderRadius: "5px",
-        padding: "1rem",
-        width: "300px",
-        height: "400px",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "space-between",
-      }}
-      className="max-w-sm rounded overflow-auto shadow-lg "
-    >
-      {imageURL && (
-        <Image
-          onClick={() => window.open(completeURL, "_blank")}
-          src={imageURL}
-          alt={title}
-          className="w-full"
-          width={300}
-          height={0}
-          style={{
-            cursor: "pointer",
-            width: "100%",
-            height: "auto",
-            objectFit: "contain"
-          }} />
-      )}
-      <div className="px-6 py-4">
-        <div className="font-bold text-xl mb-2">{title}</div>
-        <p className="text-gray-700 text-base">{shortDescription}</p>
-      </div>
-      {url && (
-        <div className="px-6 pt-4 pb-2">
-          <a
-            href={url}
-            className="text-indigo-500 hover:text-indigo-700 font-semibold"
-          >
-            Learn More
-          </a>
-        </div>
-      )}
-      {codeLink && (
-        <div className="px-6 pt-4 pb-2">
-          <a
-            href={codeLink}
-            className="text-indigo-500 hover:text-indigo-700 font-semibold"
-          >
-            Code Link
-          </a>
-        </div>
-      )}
-      {backLink && (
-        <div className="px-6 pt-4 pb-2">
-          <a
-            href={backLink}
-            className="text-indigo-500 hover:text-indigo-700 font-semibold"
-          >
-            Backend Link Code
-          </a>
-        </div>
-      )}
-      {description && (
-        <div className="px-6 pt-4 pb-2">
-            <p className="text-gray-700 text-base">{description}</p>
-        </div>
-        )}
 
+  return (
+    <div className="glass-card w-[300px] min-h-[420px] flex flex-col overflow-hidden">
+      {imageURL && (
+        <div className="aspect-video bg-white/5 relative">
+          <Image
+            src={imageURL}
+            alt={title}
+            fill
+            className="object-contain p-4"
+          />
+        </div>
+      )}
+      <div className="p-5 flex flex-col flex-1">
+        <h3 className="font-display font-bold text-lg text-white mb-2">{title}</h3>
+        <p className="text-zinc-400 text-sm mb-3">{shortDescription}</p>
+        {description && (
+          <p className="text-zinc-500 text-xs leading-relaxed mb-4 flex-1">{description}</p>
+        )}
+        <div className="flex flex-wrap gap-3 mt-auto pt-3 border-t border-white/10">
+          {url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-indigo-400 hover:text-indigo-300 text-sm font-medium"
+            >
+              <FaExternalLinkAlt size={12} /> Ver más
+            </a>
+          )}
+          {codeLink && (
+            <a
+              href={codeLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 text-sm font-medium"
+            >
+              <FaCode size={12} /> Código
+            </a>
+          )}
+          {backLink && (
+            <a
+              href={backLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 text-sm font-medium"
+            >
+              <FaCode size={12} /> Backend
+            </a>
+          )}
+        </div>
+      </div>
     </div>
   );
 };

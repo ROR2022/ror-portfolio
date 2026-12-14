@@ -1,14 +1,9 @@
 "use client"
-import React, {useEffect} from "react";
-import {
-  Disclosure,
-} from "@headlessui/react";
-import {dataLinks} from "@/assets/dataLinks";
-// importaremos los iconos de github, linkedin, documento, hackerRank,  de React-icons 
-import {FaGithub, FaLinkedin, FaFileAlt, FaHackerrank} from "react-icons/fa";
+import React from "react";
+import { dataLinks } from "@/assets/dataLinks";
+import { FaGithub, FaLinkedin, FaFileAlt, FaHackerrank } from "react-icons/fa";
 
-const typedDataLinks:any= dataLinks;
-const objIcons:any = {
+const objIcons: any = {
   github: <FaGithub />,
   linkedin: <FaLinkedin />,
   cv: <FaFileAlt />,
@@ -16,39 +11,42 @@ const objIcons:any = {
 };
 
 const RorFooter = () => {
-  useEffect(() => {
-    //console.log(dataLinks);
-    
-  }, []);
-  
-  return (
-    <Disclosure as="footer" className="bg-gray-800">
-      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
-        <div className="relative flex items-center justify-between py-2">
+  const year = new Date().getFullYear();
 
-          
-          <div className="flex flex-1 items-center justify-center ">
-            <div className="flex flex-col md:flex-row flex-shrink-0 items-center">
-              {/* <h3 className="text-white text-2xl font-bold">Ramiro Ocampo</h3> */}
-              {dataLinks.map((item, index) => (
-                <a
-                  key={item.name}
-                  href={item.link}
-                  className="text-gray-300 hover:bg-gray-700 hover:text-white px-3 py-2 rounded-md text-sm font-medium"
-                >
-                  <div className="flex  gap-2 items-center">
+  return (
+    <footer className="bg-zinc-950 border-t border-white/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left">
+            <h3 className="font-display text-white text-lg font-bold">Ramiro Ocampo</h3>
+            <p className="text-sm text-zinc-500 mt-1">Full-Stack Developer</p>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2">
+            {dataLinks.map((item) => (
+              <a
+                key={item.name}
+                href={item.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-zinc-400 hover:bg-white/5 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors"
+              >
+                <div className="flex gap-2 items-center">
                   <span>{objIcons[item.icon]}</span>
                   <span>{item.name}</span>
-                  </div>
-                </a>
-              ))}
-            
-            </div>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
+
+        <div className="mt-8 pt-6 border-t border-white/10 text-center text-xs text-zinc-500">
+          © {year} Ramiro Ocampo — Built with Next.js &amp; Tailwind CSS
+        </div>
       </div>
-    </Disclosure>
+    </footer>
   );
 };
 
 export default RorFooter;
+

@@ -40,6 +40,33 @@ export const dataProblemSolution = [
 
 export const dataProjects = [
   {
+    id: "kpitalDance",
+    title: "Kpital Dance",
+    shortDescription: "Plataforma web para escuela de baile",
+    description: `Kpital Dance es una aplicación web moderna construida con Next.js para la gestión y promoción de una escuela de baile: catálogo de clases, inscripciones y presencia de marca, desplegada en Vercel.`,
+    url: "https://kpital-dance.vercel.app",
+    imageURL: "/logoKpital01.jpeg",
+    codeLink: "https://github.com/ROR2022/kpital-dance",
+  },
+  {
+    id: "esteticaPink",
+    title: "Estética Pink",
+    shortDescription: "Webapp para salón de estética y belleza",
+    description: `Aplicación web para un salón de estética construida con Next.js, TypeScript, Tailwind CSS y Redux Toolkit, con catálogo de servicios y despliegue continuo en Vercel.`,
+    url: "https://estetica-pink.vercel.app",
+    imageURL: "/logoEstetica1.jpg",
+    codeLink: "https://github.com/ROR2022/estetica-pink",
+  },
+  {
+    id: "orbitdesk",
+    title: "OrbitDesk",
+    shortDescription: "Plataforma de gestión de proyectos y tickets (en desarrollo)",
+    description: `OrbitDesk es una plataforma para administrar proyectos y tickets de equipos de desarrollo: workspaces, dashboard, tablero Kanban, tickets, organizaciones y miembros, con Supabase como backend y Row Level Security para aislamiento por proyecto. Actualmente en desarrollo activo.`,
+    url: "",
+    imageURL: "",
+    codeLink: "",
+  },
+  {
     id: "portalMinisoloveMX",
     title: "Register Minisolove MX",
     shortDescription: "MERN Webapp with CentOS",
