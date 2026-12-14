@@ -19,7 +19,7 @@ const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
   const { title, shortDescription, description, url, imageURL, codeLink, backLink } = dataCard;
 
   return (
-    <div className="glass-card w-[300px] min-h-[420px] flex flex-col overflow-hidden">
+    <div className="glass-card w-full h-full flex flex-col overflow-hidden">
       {imageURL && (
         <div className="aspect-video bg-white/5 relative">
           <Image
@@ -31,10 +31,10 @@ const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
         </div>
       )}
       <div className="p-5 flex flex-col flex-1">
-        <h3 className="font-display font-bold text-lg text-white mb-2">{title}</h3>
-        <p className="text-zinc-400 text-sm mb-3">{shortDescription}</p>
+        <h3 className="font-display font-bold text-lg text-white mb-2 line-clamp-2">{title}</h3>
+        <p className="text-zinc-400 text-sm mb-3 line-clamp-2">{shortDescription}</p>
         {description && (
-          <p className="text-zinc-500 text-xs leading-relaxed mb-4 flex-1">{description}</p>
+          <p className="text-zinc-500 text-xs leading-relaxed mb-4 flex-1 line-clamp-4">{description}</p>
         )}
         <div className="flex flex-wrap gap-3 mt-auto pt-3 border-t border-white/10">
           {url && (

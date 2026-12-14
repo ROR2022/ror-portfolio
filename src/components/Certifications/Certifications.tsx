@@ -17,9 +17,9 @@ const Certifications = () => {
             <ScrollReveal>
               <h3 className='text-center font-display text-4xl gradient-text my-6'>Certifications</h3>
             </ScrollReveal>
-            <div className='flex flex-wrap justify-center items-center gap-4 mb-5'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch gap-6 mb-5'>
                 {dataCertifications.map((dataCard, index) => (
-                    <ScrollReveal key={dataCard.id} delay={(index % 3) * 0.1}>
+                    <ScrollReveal key={dataCard.id} delay={(index % 3) * 0.1} className='h-full'>
                       <BasicCard dataCard={dataCard} />
                     </ScrollReveal>
                 ))}
