@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import RorNavbar from "@/components/RorNavbar/RorNavbar";
 import RorFooter from "@/components/RorFooter/RorFooter";
 
-
-
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
+const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
+const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "RorPortfolio",
-  description: "Ramiro Ocampo Personal Portfolio",
+  title: "Ramiro Ocampo | Full-Stack Developer",
+  description: "Portafolio de Ramiro Ocampo — Full-Stack Developer especializado en React, Next.js, Node.js, Java/Spring Boot y arquitecturas cloud.",
 };
 
 export default function RootLayout({
@@ -19,8 +19,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="es">
+      <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans bg-bg-base text-zinc-50 antialiased`}>
         <RorNavbar />
         <div style={{minHeight:'85vh'}}>
         {children}
