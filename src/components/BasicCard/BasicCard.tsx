@@ -1,5 +1,5 @@
 "use client"
-import React, { FC, useEffect, useState } from "react";
+import React, { FC } from "react";
 import Image from "next/image";
 //import Link from 'next/link'
 
@@ -17,10 +17,11 @@ interface BasicCardProps {
 
 const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
   const { title, shortDescription, description, url, imageURL, codeLink, backLink } = dataCard;
-  const [completeURL, setCompleteURL] = useState("");
-  useEffect(() => {
-    setCompleteURL(`${window.location.origin}${imageURL}`);
-  }, []);
+  const handleOpenImage = () => {
+    if (typeof window !== "undefined") {
+      window.open(`${window.location.origin}${imageURL}`, "_blank");
+    }
+  };
   return (
     <div
       style={{
@@ -37,7 +38,7 @@ const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
     >
       {imageURL && (
         <Image
-          onClick={() => window.open(completeURL, "_blank")}
+          onClick={handleOpenImage}
           src={imageURL}
           alt={title}
           className="w-full"

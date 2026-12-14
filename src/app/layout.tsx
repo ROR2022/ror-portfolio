@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import dynamic from "next/dynamic";
-const RorNavbar = dynamic(() => import("@/components/RorNavbar/RorNavbar"), {ssr: false});
-const RorFooter = dynamic(() => import("@/components/RorFooter/RorFooter"), {ssr: false});
+import RorNavbar from "@/components/RorNavbar/RorNavbar";
+import RorFooter from "@/components/RorFooter/RorFooter";
 
 
 
