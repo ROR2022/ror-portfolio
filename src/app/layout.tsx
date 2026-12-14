@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import RorNavbar from "@/components/RorNavbar/RorNavbar";
 import RorFooter from "@/components/RorFooter/RorFooter";
+import { LanguageProvider } from "@/i18n/LanguageContext";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body" });
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display" });
@@ -21,11 +22,13 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans bg-bg-base text-zinc-50 antialiased`}>
-        <RorNavbar />
-        <div style={{minHeight:'85vh'}}>
-        {children}
-        </div>
-        <RorFooter />
+        <LanguageProvider>
+          <RorNavbar />
+          <div style={{minHeight:'85vh'}}>
+          {children}
+          </div>
+          <RorFooter />
+        </LanguageProvider>
       </body>
     </html>
   );

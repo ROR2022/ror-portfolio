@@ -1,8 +1,10 @@
 "use client";
 import React, { useState } from "react";
+import { useLanguage } from "@/i18n/LanguageContext";
 //import { PhotoIcon, UserCircleIcon } from '@heroicons/react/24/solid'
 
 const Contacto = () => {
+  const { t } = useLanguage();
   const [email, setEmail] = useState("");
   const [comments, setComments] = useState("");
 
@@ -46,7 +48,7 @@ const Contacto = () => {
       <div className="glass-card p-6 md:p-8">
         <div>
           <h2 className="font-display text-3xl text-center gradient-text font-bold mb-8">
-            Contáctame
+            {t.contact.title}
           </h2>
 
           <div className="grid grid-cols-1 gap-y-4">
@@ -55,7 +57,7 @@ const Contacto = () => {
                 htmlFor="username"
                 className="block text-sm font-medium leading-6 text-zinc-300"
               >
-                Email
+                {t.contact.email}
               </label>
               <div className="mt-2">
                 <input
@@ -63,7 +65,7 @@ const Contacto = () => {
                   type="email"
                   value={email}
                   onChange={handleChanges}
-                  placeholder="tu@email.com"
+                  placeholder={t.contact.emailPlaceholder}
                   autoComplete="email"
                   className="block w-full rounded-lg bg-white/5 border border-white/10 py-2 px-3 text-white placeholder:text-zinc-500 focus:border-indigo-400 focus:ring-0 sm:text-sm"
                 />
@@ -75,7 +77,7 @@ const Contacto = () => {
               htmlFor="about"
               className="block text-sm font-medium leading-6 text-zinc-300"
             >
-              Comentarios
+              {t.contact.comments}
             </label>
             <div className="mt-2">
               <textarea
@@ -88,7 +90,7 @@ const Contacto = () => {
               />
             </div>
             <p className="mt-2 text-xs text-zinc-500">
-              Escribe un par de comentarios.
+              {t.contact.commentsHelp}
             </p>
           </div>
         </div>
@@ -98,7 +100,7 @@ const Contacto = () => {
             disabled={email === "" || comments === ""}
             className="rounded-lg bg-gradient-to-r from-indigo-500 to-cyan-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity"
           >
-            Enviar
+            {t.contact.send}
           </button>
         </div>
       </div>

@@ -14,6 +14,8 @@ import {
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { dataLinks } from "@/assets/dataLinks";
 import { FaGithub, FaLinkedin, FaFileAlt, FaHackerrank } from "react-icons/fa";
+import { useLanguage } from "@/i18n/LanguageContext";
+import LanguageSwitcher from "@/components/LanguageSwitcher/LanguageSwitcher";
 
 const objIcons: any = {
   github: <FaGithub />,
@@ -22,38 +24,33 @@ const objIcons: any = {
   hackerrank: <FaHackerrank />,
 };
 
-const navigationInit = [
-  { name: "Experience", href: "/#experience", current: false },
-  { name: "Problem Solution", href: "/solution", current: false },
-  { name: "Projects", href: "/projects", current: false },
-  { name: "Certifications", href: "/certs", current: false },
-];
+const navKeys = [
+  { key: "experience", href: "/#experience" },
+  { key: "solution", href: "/solution" },
+  { key: "projects", href: "/projects" },
+  { key: "certifications", href: "/certs" },
+] as const;
 
 function classNames(...classes: any[]) {
   return classes.filter(Boolean).join(" ");
 }
 
 const RorNavbar = () => {
-  const [navigation, setNavigation] = useState(navigationInit);
+  const { t } = useLanguage();
+  const [currentKey, setCurrentKey] = useState<string | null>(null);
 
-  const handleNavigation = (name: string) => {
-    const newNavigation = navigation.map((item) => {
-      if (item.name === name) {
-        item.current = true;
-      } else {
-        item.current = false;
-      }
-      return item;
-    });
-    setNavigation(newNavigation);
+  const navigation = navKeys.map((item) => ({
+    ...item,
+    name: t.nav[item.key],
+    current: currentKey === item.key,
+  }));
+
+  const handleNavigation = (key: string) => {
+    setCurrentKey(key);
   };
 
   const handleClearNavigation = () => {
-    const newNavigation = navigation.map((item) => {
-      item.current = false;
-      return item;
-    });
-    setNavigation(newNavigation);
+    setCurrentKey(null);
   };
 
   return (
@@ -83,8 +80,8 @@ const RorNavbar = () => {
               <div className="flex space-x-4">
                 {navigation.map((item) => (
                   <Link
-                    onClick={() => handleNavigation(item.name)}
-                    key={item.name}
+                    onClick={() => handleNavigation(item.key)}
+                    key={item.key}
                     href={item.href}
                     aria-current={item.current ? "page" : undefined}
                     className={classNames(
@@ -107,6 +104,9 @@ const RorNavbar = () => {
                   Ramiro Ocampo
                 </h3>
               </Link>
+            </div>
+            <div className="ml-3">
+              <LanguageSwitcher />
             </div>
             {/* Profile dropdown */}
             <Menu as="div" className="relative ml-3">
@@ -156,8 +156,8 @@ const RorNavbar = () => {
         <div className="space-y-1 px-2 pb-3 pt-2">
           {navigation.map((item) => (
             <Link
-            onClick={() => handleNavigation(item.name)}
-              key={item.name}
+            onClick={() => handleNavigation(item.key)}
+              key={item.key}
               href={item.href}
               aria-current={item.current ? "page" : undefined}
               className={classNames(

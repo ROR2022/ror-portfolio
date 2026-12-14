@@ -2,6 +2,7 @@
 import React from "react";
 import { dataLinks } from "@/assets/dataLinks";
 import { FaGithub, FaLinkedin, FaFileAlt, FaHackerrank } from "react-icons/fa";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 const objIcons: any = {
   github: <FaGithub />,
@@ -11,6 +12,7 @@ const objIcons: any = {
 };
 
 const RorFooter = () => {
+  const { t } = useLanguage();
   const year = new Date().getFullYear();
 
   return (
@@ -19,7 +21,7 @@ const RorFooter = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
             <h3 className="font-display text-white text-lg font-bold">Ramiro Ocampo</h3>
-            <p className="text-sm text-zinc-500 mt-1">Full-Stack Developer</p>
+            <p className="text-sm text-zinc-500 mt-1">{t.footer.role}</p>
           </div>
 
           <div className="flex flex-wrap justify-center gap-2">
@@ -41,7 +43,7 @@ const RorFooter = () => {
         </div>
 
         <div className="mt-8 pt-6 border-t border-white/10 text-center text-xs text-zinc-500">
-          © {year} Ramiro Ocampo — Built with Next.js &amp; Tailwind CSS
+          © {year} Ramiro Ocampo — {t.footer.builtWith}
         </div>
       </div>
     </footer>
@@ -49,4 +51,5 @@ const RorFooter = () => {
 };
 
 export default RorFooter;
+
 

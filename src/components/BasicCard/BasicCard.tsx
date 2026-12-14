@@ -3,12 +3,15 @@ import React, { FC, useState } from "react";
 import Image from "next/image";
 import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { FaExternalLinkAlt, FaCode, FaTimes } from "react-icons/fa";
+import { useLanguage } from "@/i18n/LanguageContext";
 
 interface BasicCardProps {
   dataCard: {
     title: string;
     shortDescription: string;
     description: string;
+    shortDescription_en?: string;
+    description_en?: string;
     url: string;
     imageURL: string;
     codeLink: string;
@@ -16,10 +19,11 @@ interface BasicCardProps {
   };
 }
 
-const CardActions: FC<{ url: string; codeLink: string; backLink?: string }> = ({
+const CardActions: FC<{ url: string; codeLink: string; backLink?: string; labels: { viewMore: string; code: string; backend: string } }> = ({
   url,
   codeLink,
   backLink,
+  labels,
 }) => (
   <>
     {url && (
@@ -29,7 +33,7 @@ const CardActions: FC<{ url: string; codeLink: string; backLink?: string }> = ({
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-indigo-400 hover:text-indigo-300 text-sm font-medium"
       >
-        <FaExternalLinkAlt size={12} /> Ver más
+        <FaExternalLinkAlt size={12} /> {labels.viewMore}
       </a>
     )}
     {codeLink && (
@@ -39,7 +43,7 @@ const CardActions: FC<{ url: string; codeLink: string; backLink?: string }> = ({
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 text-sm font-medium"
       >
-        <FaCode size={12} /> Código
+        <FaCode size={12} /> {labels.code}
       </a>
     )}
     {backLink && (
@@ -49,15 +53,19 @@ const CardActions: FC<{ url: string; codeLink: string; backLink?: string }> = ({
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 text-sm font-medium"
       >
-        <FaCode size={12} /> Backend
+        <FaCode size={12} /> {labels.backend}
       </a>
     )}
   </>
 );
 
 const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
-  const { title, shortDescription, description, url, imageURL, codeLink, backLink } = dataCard;
+  const { title, shortDescription, description, shortDescription_en, description_en, url, imageURL, codeLink, backLink } = dataCard;
   const [isOpen, setIsOpen] = useState(false);
+  const { language, t } = useLanguage();
+
+  const displayShortDescription = language === "en" && shortDescription_en ? shortDescription_en : shortDescription;
+  const displayDescription = language === "en" && description_en ? description_en : description;
 
   return (
     <>
@@ -74,21 +82,21 @@ const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
         )}
         <div className="p-5 flex flex-col flex-1">
           <h3 className="font-display font-bold text-lg text-white mb-2 line-clamp-2">{title}</h3>
-          <p className="text-zinc-400 text-sm mb-3 line-clamp-2">{shortDescription}</p>
-          {description && (
+          <p className="text-zinc-400 text-sm mb-3 line-clamp-2">{displayShortDescription}</p>
+          {displayDescription && (
             <>
-              <p className="text-zinc-500 text-xs leading-relaxed mb-2 flex-1 line-clamp-4">{description}</p>
+              <p className="text-zinc-500 text-xs leading-relaxed mb-2 flex-1 line-clamp-4">{displayDescription}</p>
               <button
                 type="button"
                 onClick={() => setIsOpen(true)}
                 className="self-start text-cyan-400 hover:text-cyan-300 text-xs font-medium underline-offset-2 hover:underline mb-2"
               >
-                Leer más
+                {t.card.readMore}
               </button>
             </>
           )}
           <div className="flex flex-wrap gap-3 mt-auto pt-3 border-t border-white/10">
-            <CardActions url={url} codeLink={codeLink} backLink={backLink} />
+            <CardActions url={url} codeLink={codeLink} backLink={backLink} labels={t.card} />
           </div>
         </div>
       </div>
@@ -104,18 +112,18 @@ const BasicCard: FC<BasicCardProps> = ({ dataCard }) => {
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
-                aria-label="Cerrar"
+                aria-label={t.card.close}
                 className="text-zinc-400 hover:text-white shrink-0"
               >
                 <FaTimes size={18} />
               </button>
             </div>
-            <p className="text-zinc-400 text-sm mb-4">{shortDescription}</p>
+            <p className="text-zinc-400 text-sm mb-4">{displayShortDescription}</p>
             <p className="text-zinc-300 text-sm leading-relaxed whitespace-pre-line mb-6">
-              {description}
+              {displayDescription}
             </p>
             <div className="flex flex-wrap gap-4 pt-4 border-t border-white/10">
-              <CardActions url={url} codeLink={codeLink} backLink={backLink} />
+              <CardActions url={url} codeLink={codeLink} backLink={backLink} labels={t.card} />
             </div>
           </DialogPanel>
         </div>

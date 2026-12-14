@@ -1,7 +1,3 @@
-//import { url } from "inspector";
-
-import { url } from "inspector";
-
 //pediatrician
 //https://playful-moose-d164o3-dev-ed.trailblaze.my.salesforce.com
 
@@ -43,7 +39,9 @@ export const dataProjects = [
     id: "kpitalDance",
     title: "Kpital Dance",
     shortDescription: "Plataforma web para escuela de baile",
+    shortDescription_en: "Web platform for a dance school",
     description: `Kpital Dance es una aplicación web moderna construida con Next.js para la gestión y promoción de una escuela de baile: catálogo de clases, inscripciones y presencia de marca, desplegada en Vercel.`,
+    description_en: `Kpital Dance is a modern web application built with Next.js for managing and promoting a dance school: class catalog, enrollments and brand presence, deployed on Vercel.`,
     url: "https://kpital-dance.vercel.app",
     imageURL: "/logoKpital01.jpeg",
     codeLink: "https://github.com/ROR2022/kpital-dance",
@@ -52,7 +50,9 @@ export const dataProjects = [
     id: "esteticaPink",
     title: "Estética Pink",
     shortDescription: "Webapp para salón de estética y belleza",
+    shortDescription_en: "Webapp for a beauty and aesthetics salon",
     description: `Aplicación web para un salón de estética construida con Next.js, TypeScript, Tailwind CSS y Redux Toolkit, con catálogo de servicios y despliegue continuo en Vercel.`,
+    description_en: `This web application is designed to provide users with information about the services offered by Estetica Pink. It is built with Next.js, TypeScript, Tailwind CSS and Redux Toolkit, and deployed on Vercel. The application is responsive and user-friendly, providing a seamless experience for clients.`,
     url: "https://estetica-pink.vercel.app",
     imageURL: "/logoEstetica1.jpg",
     codeLink: "https://github.com/ROR2022/estetica-pink",
@@ -61,7 +61,9 @@ export const dataProjects = [
     id: "orbitdesk",
     title: "OrbitDesk",
     shortDescription: "Plataforma de gestión de proyectos y tickets (en desarrollo)",
+    shortDescription_en: "Project and ticket management platform (in development)",
     description: `OrbitDesk es una plataforma para administrar proyectos y tickets de equipos de desarrollo: workspaces, dashboard, tablero Kanban, tickets, organizaciones y miembros, con Supabase como backend y Row Level Security para aislamiento por proyecto. Actualmente en desarrollo activo.`,
+    description_en: `OrbitDesk is a platform for managing development teams' projects and tickets: workspaces, dashboard, Kanban board, tickets, organizations and members, with Supabase as the backend and Row Level Security for project isolation. Currently under active development.`,
     url: "",
     imageURL: "",
     codeLink: "",
@@ -80,7 +82,9 @@ export const dataProjects = [
     id: "carmarket",
     title: "CarMarket",
     shortDescription: "Una plataforma moderna para la compra y venta de vehículos",
+    shortDescription_en: "A modern platform for buying and selling vehicles",
     description: `CarMarket es una plataforma web moderna y robusta diseñada para facilitar la compra y venta de vehículos. Construida con tecnologías de última generación, ofrece una experiencia fluida y segura tanto para compradores como vendedores.`,
+    description_en: `CarMarket is a modern, robust web platform designed to facilitate buying and selling vehicles. Built with cutting-edge technologies, it offers a smooth and secure experience for both buyers and sellers.`,
     url: "https://carmarket-rouge.vercel.app/",
     imageURL: "/carMarketLogo.png",
     codeLink: "https://github.com/ROR2022/carmarket2",
@@ -103,6 +107,11 @@ export const dataProjects = [
       Explicaciones detalladas de cada componente
       Recomendaciones de herramientas/tecnologías con justificaciones
       La interfaz es simple y enfocada en usabilidad: un formulario de entrada, un panel de resultados con diagramas descargables (en texto o imagen) y explicaciones.`,
+    description_en: `SysDiagramAI is a web application designed for developers who need to create software system designs efficiently. Users enter software requirements through a form or free text, and the application uses the OpenAI API to automatically generate:
+      System design diagrams (architecture, database, APIs)
+      Detailed explanations of each component
+      Tool/technology recommendations with justifications
+      The interface is simple and usability-focused: an input form, a results panel with downloadable diagrams (as text or image) and explanations.`,
     url: "https://sysdiagramai.vercel.app/",
     imageURL: "/sysDiagramLogo.png",
     codeLink: "https://github.com/ROR2022/sysdiagramai",
